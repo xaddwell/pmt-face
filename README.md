@@ -1,5 +1,8 @@
 # PMT: Privacy Minimisation Transformation
 
+[![DOI](https://img.shields.io/badge/DOI-10.1109%2FTDSC.2025.3563477-blue)](https://doi.org/10.1109/TDSC.2025.3563477)
+[![Venue](https://img.shields.io/badge/IEEE%20TDSC-vol.%2022%2C%20no.%205%2C%202025-informational)](https://doi.org/10.1109/TDSC.2025.3563477)
+
 Reference implementation of **PMT**, from the paper
 
 > **Facial Data Minimization: Shallow Model as Your Privacy Filter**
