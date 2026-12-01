@@ -9,8 +9,6 @@ authors:
     given-names: Jiahao
   - family-names: Pan
     given-names: Jiayu
-  - family-names: Li
-    given-names: Hao
   - family-names: Yan
     given-names: Diqun
   - family-names: Zhang
@@ -18,7 +16,7 @@ authors:
   - family-names: Ji
     given-names: Shouling
 license: MIT
-version: 0.1.0
+version: 0.1.1
 date-released: "2026-12-01"
 preferred-citation:
   type: article
@@ -30,14 +28,17 @@ preferred-citation:
       given-names: Jiahao
     - family-names: Pan
       given-names: Jiayu
-    - family-names: Li
-      given-names: Hao
     - family-names: Yan
       given-names: Diqun
     - family-names: Zhang
       given-names: Xuhong
     - family-names: Ji
       given-names: Shouling
-  journal: "arXiv preprint arXiv:2310.15590"
-  year: 2023
-  url: "https://arxiv.org/abs/2310.15590"
+  journal: "IEEE Transactions on Dependable and Secure Computing"
+  volume: 22
+  issue: 5
+  start: 5186
+  end: 5202
+  year: 2025
+  doi: "10.1109/TDSC.2025.3563477"
+  url: "https://doi.org/10.1109/TDSC.2025.3563477"

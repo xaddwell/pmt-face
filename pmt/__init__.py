@@ -1,4 +1,7 @@
-"""PMT: Privacy Minimisation Transformation (arXiv:2310.15590)."""
+"""PMT: Privacy Minimisation Transformation.
+
+IEEE TDSC 22(5):5186-5202, 2025 — doi:10.1109/TDSC.2025.3563477
+"""
 
 from .kernels import build_kernel
 from .metrics import acc_pairwise, acc_paper, cos_similarity, psnr, ssim

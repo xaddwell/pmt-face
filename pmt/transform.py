@@ -3,8 +3,9 @@
 Reference implementation of the transformation proposed in
 
     Facial Data Minimization: Shallow Model as Your Privacy Filter
-    Yuwen Pu, Jiahao Chen, Jiayu Pan, Hao Li, Diqun Yan, Xuhong Zhang, Shouling Ji
-    arXiv:2310.15590
+    Yuwen Pu, Jiahao Chen, Jiayu Pan, Diqun Yan, Xuhong Zhang, Shouling Ji
+    IEEE Trans. Dependable and Secure Computing 22(5):5186-5202, 2025
+    doi:10.1109/TDSC.2025.3563477  (preprint: arXiv:2310.15590)
 
 The transformation replaces a facial image with an image whose embedding,
 *under the authorised service model*, stays close to the embedding of the

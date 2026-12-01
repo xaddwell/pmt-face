@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Defence against data abuse (Table 7 in the paper).
+"""Defence against function creep (Table 7 in the paper; "data abuse" in the preprint).
 
 Protect the probe image of every pair with PMT using the authorised service
 model, then measure the verification accuracy of the authorised model and of

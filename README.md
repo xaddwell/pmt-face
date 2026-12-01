@@ -3,8 +3,9 @@
 Reference implementation of **PMT**, from the paper
 
 > **Facial Data Minimization: Shallow Model as Your Privacy Filter**
-> Yuwen Pu, Jiahao Chen, Jiayu Pan, Hao Li, Diqun Yan, Xuhong Zhang, Shouling Ji
-> [arXiv:2310.15590](https://arxiv.org/abs/2310.15590)
+> Yuwen Pu, Jiahao Chen, Jiayu Pan, Diqun Yan, Xuhong Zhang, Shouling Ji
+> *IEEE Transactions on Dependable and Secure Computing*, vol. 22, no. 5, pp. 5186–5202, 2025
+> [doi:10.1109/TDSC.2025.3563477](https://doi.org/10.1109/TDSC.2025.3563477) · preprint: [arXiv:2310.15590](https://arxiv.org/abs/2310.15590)
 
 PMT turns a facial image into an *obfuscated* image that
 
@@ -114,7 +115,7 @@ python scripts/demo_image.py \
 [demo] IR50-Softmax   cos(protected, original) = +0.028
 ```
 
-Reproduce the data-abuse table:
+Reproduce the function-creep table (Table 7):
 
 ```bash
 python scripts/eval_abuse.py --dataset lfw --num_pairs 104 \
@@ -202,7 +203,7 @@ per-model, per-dataset thresholds in `facebench/thresholds/` (the calibration th
 ## Scope of this MVP
 
 Included: PMT itself, the four evaluation benchmarks, the model zoo needed for the
-authorised/unauthorised comparison, and the data-abuse evaluation (Table 7).
+authorised/unauthorised comparison, and the function-creep evaluation (Table 7).
 
 Not included (see `docs/ROADMAP.md`): face-reconstruction attacks (Table 6, needs the RecFace
 network), attribute-estimation attacks (Table 8, needs DeepFace), the `UP(σ,κ)` robustness
@@ -232,14 +233,21 @@ ships no attacker stronger than the public recognition models it compares agains
 ## Citation
 
 ```bibtex
-@article{pu2023pmt,
-  title  = {Facial Data Minimization: Shallow Model as Your Privacy Filter},
-  author = {Pu, Yuwen and Chen, Jiahao and Pan, Jiayu and Li, Hao and Yan, Diqun
-            and Zhang, Xuhong and Ji, Shouling},
-  journal= {arXiv preprint arXiv:2310.15590},
-  year   = {2023}
+@article{pu2025pmt,
+  title   = {Facial Data Minimization: Shallow Model as Your Privacy Filter},
+  author  = {Pu, Yuwen and Chen, Jiahao and Pan, Jiayu and Yan, Diqun
+             and Zhang, Xuhong and Ji, Shouling},
+  journal = {IEEE Transactions on Dependable and Secure Computing},
+  volume  = {22},
+  number  = {5},
+  pages   = {5186--5202},
+  year    = {2025},
+  doi     = {10.1109/TDSC.2025.3563477}
 }
 ```
+
+The preprint version is [`arXiv:2310.15590`](https://arxiv.org/abs/2310.15590); please cite the
+TDSC version.
 
 ## License
 
