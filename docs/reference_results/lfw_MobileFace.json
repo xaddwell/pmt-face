@@ -7,7 +7,7 @@
   },
   "config": {
     "dataset": "lfw",
-    "data_root": "/data/cjh/datasets/face_datasets",
+    "data_root": "data",
     "images_dir": null,
     "pair_file": null,
     "num_pairs": 104,
@@ -34,7 +34,7 @@
     "device": "cuda:0",
     "seed": 42,
     "allow_download": false,
-    "out": "/tmp/pmt_face/results"
+    "out": "results"
   },
   "psnr_mean": 7.931,
   "ssim_mean": 0.0109,
