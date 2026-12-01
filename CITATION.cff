@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "PMT: Privacy Minimisation Transformation"
+abstract: "Reference implementation of the Privacy Minimisation Transformation (PMT) for facial data minimisation."
+authors:
+  - family-names: Pu
+    given-names: Yuwen
+  - family-names: Chen
+    given-names: Jiahao
+  - family-names: Pan
+    given-names: Jiayu
+  - family-names: Li
+    given-names: Hao
+  - family-names: Yan
+    given-names: Diqun
+  - family-names: Zhang
+    given-names: Xuhong
+  - family-names: Ji
+    given-names: Shouling
+license: MIT
+version: 0.1.0
+date-released: "2026-12-01"
+preferred-citation:
+  type: article
+  title: "Facial Data Minimization: Shallow Model as Your Privacy Filter"
+  authors:
+    - family-names: Pu
+      given-names: Yuwen
+    - family-names: Chen
+      given-names: Jiahao
+    - family-names: Pan
+      given-names: Jiayu
+    - family-names: Li
+      given-names: Hao
+    - family-names: Yan
+      given-names: Diqun
+    - family-names: Zhang
+      given-names: Xuhong
+    - family-names: Ji
+      given-names: Shouling
+  journal: "arXiv preprint arXiv:2310.15590"
+  year: 2023
+  url: "https://arxiv.org/abs/2310.15590"

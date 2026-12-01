@@ -1,0 +1,8 @@
+# PMT reference implementation
+torch>=1.13
+torchvision
+numpy
+scipy                 # gaussian / linear kernels
+imageio               # image loading
+Pillow                # side-by-side demo output
+scikit-image          # SSIM

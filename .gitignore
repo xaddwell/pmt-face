@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.idea/
+.vscode/
+.DS_Store
+
+# data and weights are never committed
+data/
+ckpt/
+results/
+*.pth
+*.pt
+*.npy
+
+# demo output
+demo.png
