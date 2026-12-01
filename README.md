@@ -57,7 +57,7 @@ The raw JSON behind these numbers is in [`docs/reference_results/`](docs/referen
 ## Install
 
 ```bash
-git clone https://github.com/<you>/pmt-face && cd pmt-face
+git clone https://github.com/xaddwell/pmt-face && cd pmt-face
 python -m pip install -r requirements.txt
 ```
 
