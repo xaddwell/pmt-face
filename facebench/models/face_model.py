@@ -10,6 +10,12 @@ If a weight file is missing and ``download=True``, it is fetched from the
 public mirror referenced by the original model definition.
 """
 
+# Adapted from RobFR (https://github.com/ShawnXYang/Face-Robustness-Benchmark),
+# Copyright (c) RobFR contributors, licensed under the Apache License 2.0.
+# Modifications for pmt-face: checkpoint directory configurable, `six`
+# dependency dropped, loader API tidied. See THIRD_PARTY.md.
+
+
 from __future__ import annotations
 
 import os

@@ -1,0 +1,23 @@
+pmt-face
+========
+
+This product includes software developed as part of RobFR
+(https://github.com/ShawnXYang/Face-Robustness-Benchmark),
+licensed under the Apache License, Version 2.0.
+
+The following files are derived from RobFR and remain under Apache-2.0
+(see LICENSES/Apache-2.0.txt and the header of each file):
+
+    facebench/models/mobile_face.py
+    facebench/models/ir50.py
+    facebench/models/arcface.py
+    facebench/models/resnet.py
+    facebench/models/mobilenet.py
+    facebench/models/face_model.py
+    facebench/models/transforms.py
+    facebench/data.py                    (rewritten; pair-file conventions from RobFR)
+
+The PMT algorithm (pmt/), the evaluation scripts and the tests are original work
+of the pmt-face authors, released under the MIT license (see LICENSE).
+
+No model weights and no face images are distributed with this repository.

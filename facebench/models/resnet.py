@@ -1,3 +1,7 @@
+# Adapted from RobFR (https://github.com/ShawnXYang/Face-Robustness-Benchmark),
+# Copyright (c) RobFR contributors, licensed under the Apache License 2.0.
+# Modifications for pmt-face: renamed module, checkpoint directory made
+# configurable, Flatten uses reshape instead of view. See THIRD_PARTY.md.
 import torch.nn as nn
 from torch.nn import Linear, Conv2d, BatchNorm1d, BatchNorm2d, ReLU, Dropout, MaxPool2d, Sequential, Module
 from .face_model import FaceModel

@@ -84,7 +84,13 @@ The expected file names are the original ones, e.g.
 `Backbone_mobileface_Epoch_36_Batch_409392_Time_2019-04-07-16-40_checkpoint.pth`,
 `Backbone_IR_50_Epoch_9_Batch_131004_Time_2019-11-09-12-30_checkpoint.pth`,
 `Backbone_ResNet_50_Epoch_36_Batch_204696_Time_2019-04-14-14-44_checkpoint.pth`,
-`model_ir_se50.pth`. The URL table lives in `facebench/models/*.py`.
+`model_ir_se50.pth`.
+
+**Provenance**: the model definitions are a modified copy of
+[RobFR](https://github.com/ShawnXYang/Face-Robustness-Benchmark) (Apache-2.0), and the weights
+are the original CASIA-WebFace training runs published on the Tsinghua ML mirror that RobFR
+points at — we neither trained nor re-host them. Per-model backbones, training losses, file
+names and mirror paths are tabulated in [`docs/model_zoo.md`](docs/model_zoo.md).
 
 ## Data
 
@@ -177,8 +183,11 @@ scripts/
 tests/
   test_pmt.py      # L∞ budget, output range, update direction, MR-PMT
 docs/
+  model_zoo.md     # provenance: RobFR code, CASIA-WebFace weights, per-model URLs
   prepare_data.md  # where to get the four benchmarks
   ROADMAP.md       # what is still missing from the paper
+LICENSES/
+  Apache-2.0.txt   # for facebench/models/ (derived from RobFR)
 ```
 
 ## Tests
@@ -254,5 +263,12 @@ TDSC version.
 
 ## License
 
-MIT for the PMT code — see [LICENSE](LICENSE). The face-recognition model zoo under
-`facebench/models/` is adapted third-party code; see [THIRD_PARTY.md](THIRD_PARTY.md).
+| part | license |
+|---|---|
+| `pmt/`, `scripts/`, `tests/`, `facebench/data.py`, `facebench/thresholds/` | **MIT** — see [LICENSE](LICENSE) |
+| `facebench/models/` (derived from [RobFR](https://github.com/ShawnXYang/Face-Robustness-Benchmark)) | **Apache-2.0** — see [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) and [NOTICE](NOTICE) |
+| model weights | not distributed; downloaded from the original public mirror |
+| datasets | not distributed; research licences forbid it |
+
+File-level attribution and the list of modifications are in
+[THIRD_PARTY.md](THIRD_PARTY.md) and [`docs/model_zoo.md`](docs/model_zoo.md).

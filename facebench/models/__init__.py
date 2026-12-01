@@ -7,6 +7,10 @@ Only the models used in the paper are exposed here:
 All of them return an L2-normalised 512-d embedding for a ``(B, 3, 112, 112)``
 RGB tensor with values in ``[0, 255]`` (each backbone applies its own
 pre-processing internally, exactly like the original code base did).
+
+The definitions are a modified copy of RobFR (Apache-2.0); the weights come
+from the public Tsinghua mirror that RobFR points at. See ``docs/model_zoo.md``
+for the per-model table and ``THIRD_PARTY.md`` for the licence bookkeeping.
 """
 
 from __future__ import annotations
