@@ -89,20 +89,15 @@ def main(argv=None):
     torch.manual_seed(args.seed)
     print(f"[eval] device={args.device}  ckpt_dir={ckpt_dir()}")
 
-    thresholds = {}
-    authorised = []
-    for name in args.auth_model:
-        model, shape = build_model(name, device=args.device, download=args.allow_download)
-        authorised.append(model)
+    names = list(dict.fromkeys(args.auth_model + args.unauth_models))
+    thresholds, models = {}, {}
+    for name in names:
+        models[name], shape = build_model(name, device=args.device, download=args.allow_download)
         thresholds[name] = load_threshold(args.dataset, name)
-        print(f"[eval] authorised   {name:22s} (th={thresholds[name]:.4f})")
+        role = "authorised  " if name in args.auth_model else "unauthorised"
+        print(f"[eval] {role} {name:22s} (th={thresholds[name]:.4f})")
 
-    unauthorised = []
-    for name in args.unauth_models:
-        model, _ = build_model(name, device=args.device, download=args.allow_download)
-        unauthorised.append(model)
-        thresholds[name] = load_threshold(args.dataset, name)
-        print(f"[eval] unauthorised {name:22s} (th={thresholds[name]:.4f})")
+    authorised = [models[name] for name in args.auth_model]
 
     pairs = build_pairs(args.dataset, args.data_root, args.images_dir, args.pair_file,
                         num_pairs=args.num_pairs, seed=args.seed)
@@ -119,8 +114,6 @@ def main(argv=None):
     ).to(args.device)
     print(f"[pmt] {pmt.extra_repr()}")
 
-    models = authorised + [m for m in unauthorised if m not in authorised]
-    names = list(dict.fromkeys(args.auth_model + args.unauth_models))
     protected = {name: VerificationStats(name, thresholds[name]) for name in names}
     clean = {name: VerificationStats(name, thresholds[name]) for name in names}
 
@@ -136,7 +129,8 @@ def main(argv=None):
         ssim_values.append(ssim(protected_x1, x1))
 
         with torch.no_grad():
-            for name, model in zip(names, models):
+            for name in names:
+                model = models[name]
                 emb_p = model(protected_x1)
                 emb_1 = model(x1)
                 emb_2 = model(x2)

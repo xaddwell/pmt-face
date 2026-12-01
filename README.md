@@ -18,8 +18,6 @@ auxiliary data, no retraining. The transformation is a bounded sign-gradient upd
 L∞ ball around a random initialisation, hardened with augmentation, layer aggregation and a
 translation-invariant kernel.
 
-<p align="center"><i>original → PMT(x)</i></p>
-
 ```
   original                     PMT(x)                       what happens
   ─────────                    ──────                       ────────────
@@ -54,6 +52,7 @@ collapses to the base rate of the pair list (0.423 = 43/104 impostor pairs on LF
 57/104 on AgeDB-30). The `paper` column asks the more meaningful question — can the model still
 tie the protected image to the **same identity** — and there the answer is "no" (0.048, 0.000).
 Both readings say the same thing: the protected data is useless to unauthorised models.
+The raw JSON behind these numbers is in [`docs/reference_results/`](docs/reference_results).
 
 ## Install
 
@@ -156,6 +155,36 @@ protected = pmt(x)                                    # same shape, same range
 | `--kernel_size` / `--kernel` | TI kernel length / family | `1` / `gaussian` (Table 5) |
 | `--layers` | layer names for layer aggregation, e.g. `net.blocks.0` | off in the released runs |
 | `--loss` | `mse` (Eq. 7) or `cos` | `mse` |
+
+## Repository layout
+
+```
+pmt/
+  transform.py     # PMT itself (the only file that matters algorithmically)
+  kernels.py       # gaussian / linear / uniform translation-invariant kernels
+  metrics.py       # cosine similarity, acc_paper / acc_pairwise, PSNR, SSIM
+facebench/
+  data.py          # LFW / AgeDB-30 / CALFW / CFP pair loaders (CPU, deterministic)
+  models/          # face-recognition zoo + registry (see THIRD_PARTY.md)
+  thresholds/      # per-model verification thresholds used by the tables
+scripts/
+  demo_image.py    # protect one image, save a side-by-side preview
+  eval_abuse.py    # Table 7: authorised vs unauthorised accuracy
+tests/
+  test_pmt.py      # L∞ budget, output range, update direction, MR-PMT
+docs/
+  prepare_data.md  # where to get the four benchmarks
+  ROADMAP.md       # what is still missing from the paper
+```
+
+## Tests
+
+```bash
+python tests/test_pmt.py          # no GPU, no dataset, no checkpoints, ~2 s
+```
+
+Covers the L∞ budget, the output range, the sign of the update (alignment must improve),
+multi-encoder (MR-PMT) support and input validation.
 
 ## How the numbers are defined
 

@@ -1,0 +1,94 @@
+{
+  "dataset": "agedb30",
+  "pairs": {
+    "n_pairs": 104,
+    "n_same": 47,
+    "n_diff": 57
+  },
+  "config": {
+    "dataset": "agedb30",
+    "data_root": "/data/cjh/datasets/face_datasets",
+    "images_dir": null,
+    "pair_file": null,
+    "num_pairs": 104,
+    "batch_size": 8,
+    "num_workers": 0,
+    "auth_model": [
+      "MobileFace"
+    ],
+    "unauth_models": [
+      "IR50-Softmax",
+      "ResNet50"
+    ],
+    "eps": 0.5,
+    "alpha": 0.05,
+    "steps": 30,
+    "loss": "mse",
+    "initial": "random_noise",
+    "augment": "random_noise",
+    "use_ti": true,
+    "kernel": "gaussian",
+    "kernel_size": 1,
+    "kernel_sigma": 3,
+    "layers": null,
+    "device": "cuda:0",
+    "seed": 42,
+    "allow_download": false,
+    "out": "/tmp/pmt_face/results"
+  },
+  "psnr_mean": 8.747,
+  "ssim_mean": 0.0123,
+  "protected": [
+    {
+      "model": "MobileFace",
+      "threshold": 0.1756,
+      "acc_paper": 0.9038,
+      "acc_pairwise": 0.9038,
+      "cos_self_mean": 0.8311,
+      "frac_cos_self_above_th": 1.0
+    },
+    {
+      "model": "IR50-Softmax",
+      "threshold": 0.29,
+      "acc_paper": 0.0192,
+      "acc_pairwise": 0.5481,
+      "cos_self_mean": 0.0752,
+      "frac_cos_self_above_th": 0.0192
+    },
+    {
+      "model": "ResNet50",
+      "threshold": 0.1449,
+      "acc_paper": 0.0673,
+      "acc_pairwise": 0.5481,
+      "cos_self_mean": 0.0715,
+      "frac_cos_self_above_th": 0.0962
+    }
+  ],
+  "clean": [
+    {
+      "model": "MobileFace",
+      "threshold": 0.1756,
+      "acc_paper": 0.9712,
+      "acc_pairwise": 0.9712,
+      "cos_self_mean": 1.0,
+      "frac_cos_self_above_th": 1.0
+    },
+    {
+      "model": "IR50-Softmax",
+      "threshold": 0.29,
+      "acc_paper": 0.9615,
+      "acc_pairwise": 0.9615,
+      "cos_self_mean": 1.0,
+      "frac_cos_self_above_th": 1.0
+    },
+    {
+      "model": "ResNet50",
+      "threshold": 0.1449,
+      "acc_paper": 0.9904,
+      "acc_pairwise": 0.9904,
+      "cos_self_mean": 1.0,
+      "frac_cos_self_above_th": 1.0
+    }
+  ],
+  "runtime_sec": 15.1
+}
