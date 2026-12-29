@@ -47,7 +47,14 @@ class _FeatureTap:
         return self
 
     def _hook(self, module, inputs, output):
-        self.feats.append(output.mean(dim=(2, 3)))
+        # 4-D feature maps are global-average-pooled; 2-D outputs (e.g. a final
+        # linear layer such as ``net.fc`` in the ResNet hook list) are used as-is
+        if output.dim() == 4:
+            self.feats.append(output.mean(dim=(2, 3)))
+        elif output.dim() == 2:
+            self.feats.append(output)
+        elif output.dim() == 3:
+            self.feats.append(output.mean(dim=2))
 
     def __exit__(self, *exc):
         for handle in self.handles:
